@@ -20,10 +20,10 @@ POST http://127.0.0.1:8000/accounts/student/
 Content-Type: application/json
 
 {
-    "username":"raman",
-    "email":"raman@gmail.come",
-    "password":"raman@123",
-    "phone":378456145
+    "username":"muhasina",
+    "email":"muhasina@gmail.come",
+    "password":"muhasina@123",
+    "phone":377536145
 }
 
 # api call for token creation
@@ -34,6 +34,25 @@ Content-Type: application/json
 {
     "username":"trainer1",
     "password":"trainer1@123"
+}
+
+# api call for jwt access token creation
+###
+POST http://127.0.0.1:8000/accounts/jwt/token/
+Content-Type: application/json
+
+{
+    "username":"muhasina",
+    "password":"muhasina@123"
+}
+
+# api call for jwt refresh token creation
+###
+POST http://127.0.0.1:8000/accounts/jwt/token/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA0NzI3MSwiaWF0IjoxNzk1OTYwODcxLCJqdGkiOiI5MjdjMWU0YTUyOWI0ODllOWE4OGU2YjhkNzExOTczMiIsInVzZXJfaWQiOiIyMiJ9.daEEisZ5LVH9Xp7UBk4WpYnobzGqO8njfNgfwINOsPA"
 }
 
 # api call for trainer profile update
@@ -54,6 +73,25 @@ Authorization: Token 1e24ca82c4b3e46b213a993667316c25e67edf08
 GET http://127.0.0.1:8000/accounts/trainer/profile/me/
 Accept: application/json
 Authorization: Token 1e24ca82c4b3e46b213a993667316c25e67edf08
+
+# api call for student profile update
+###
+PUT http://127.0.0.1:8000/accounts/student/profile/complete/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTYxOTI4LCJpYXQiOjE3OTU5NjE2MjgsImp0aSI6IjYwNTBmZWJmZWMxMTRmMmI4MThkOWY1ZGU3MDMxZDE1IiwidXNlcl9pZCI6IjIyIn0.oeH-uM04rC9GDxDGutIj7Sslz97phIrtbvdwvddbz2U
+
+{
+    "course":"python django full stack",
+    "qualification":"Bsc cs",
+    "passout_year":2026,
+    "skills":"python only"
+}
+
+# api call for student profile retreiving
+###
+GET http://127.0.0.1:8000/accounts/student/profile/me/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTYyNjM1LCJpYXQiOjE3OTU5NjIzMzUsImp0aSI6Ijg0NWViZjA1NTU4OTQwODZhYTEyNTExYmMxMmJjMGZlIiwidXNlcl9pZCI6IjIyIn0.TzEE9BnVrJFAtDQ4pnBd9g62riCMaJGnwDkDwFIwD7A
 
 
 # ============ COURSE CRUD ================= #

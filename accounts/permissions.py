@@ -5,4 +5,8 @@ class IsTrainerUser(BasePermission):
 
     def has_object_permission(self, request, view, obj):
         return request.user == obj.trainer
-    
+
+class IsStudentUser(BasePermission):
+
+    def has_object_permission(self, request, view, obj):
+        return request.user == obj.student

@@ -1,7 +1,7 @@
 
 from rest_framework import serializers
 
-from accounts.models import User,TrainerProfile
+from accounts.models import User,TrainerProfile,StudentProfile
 
 class TrainerSerializer(serializers.ModelSerializer):
 
@@ -40,4 +40,16 @@ class TrainerProfileSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
         read_only_fields = ["id","trainer","created_at","updated_at"]
+
+class StudentProfileSerializer(serializers.ModelSerializer):
+
+    student = serializers.StringRelatedField()
+
+    class Meta:
+
+        model = StudentProfile
+
+        fields = "__all__"
+
+        read_only_fields = ["id","student","created_at","updated_at"]
         

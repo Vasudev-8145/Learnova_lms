@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'subject',
     'units',
     'chapters',
+    'rest_framework_simplejwt',
 ]
 
 MIDDLEWARE = [
