@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'units',
     'chapters',
     'rest_framework_simplejwt',
+    'admission',
 ]
 
 MIDDLEWARE = [

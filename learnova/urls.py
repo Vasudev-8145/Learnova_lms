@@ -31,4 +31,7 @@ urlpatterns = [
 
     # route to chapters
     path("chapters/",include("chapters.urls")),
+
+    # route to admission
+    path("admission/",include("admission.urls")),
 ]
