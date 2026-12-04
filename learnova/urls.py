@@ -34,4 +34,7 @@ urlpatterns = [
 
     # route to admission
     path("admission/",include("admission.urls")),
+
+    # route to opinion
+    path("opinion/",include("opinion.urls")),
 ]

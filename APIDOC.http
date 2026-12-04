@@ -52,7 +52,7 @@ POST http://127.0.0.1:8000/accounts/jwt/token/refresh/
 Content-Type: application/json
 
 {
-    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjA0NzI3MSwiaWF0IjoxNzk1OTYwODcxLCJqdGkiOiI5MjdjMWU0YTUyOWI0ODllOWE4OGU2YjhkNzExOTczMiIsInVzZXJfaWQiOiIyMiJ9.daEEisZ5LVH9Xp7UBk4WpYnobzGqO8njfNgfwINOsPA"
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjQ3OTIyOCwiaWF0IjoxNzk2MzkyODI4LCJqdGkiOiIxODY3NGJiNWI3NGQ0NWRmOTMwYjQxOGUzYWNhMGJmOSIsInVzZXJfaWQiOiIyMiJ9.-S4g3daPpjF02c7TjztMYq9K2YOYAsmBzw2yvbP0DXQ"
 }
 
 # api call for trainer profile update
@@ -91,7 +91,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 ###
 GET http://127.0.0.1:8000/accounts/student/profile/me/
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTYyNjM1LCJpYXQiOjE3OTU5NjIzMzUsImp0aSI6Ijg0NWViZjA1NTU4OTQwODZhYTEyNTExYmMxMmJjMGZlIiwidXNlcl9pZCI6IjIyIn0.TzEE9BnVrJFAtDQ4pnBd9g62riCMaJGnwDkDwFIwD7A
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MzkzMTI4LCJpYXQiOjE3OTYzOTI4MjgsImp0aSI6Ijc2ZWVkZGNjZTliOTQ0NjA4NjcwNmUyNTFjMWQ1NGMwIiwidXNlcl9pZCI6IjIyIn0.F2eY7gbgpmu8RVFX1IFnmgMEq_UOUS5NA8poD6-y5_Q
 
 
 # ============ COURSE CRUD ================= #
@@ -243,3 +243,57 @@ Authorization: Token 1e24ca82c4b3e46b213a993667316c25e67edf08
 DELETE http://127.0.0.1:8000/chapters/lessons/4/
 Accept: application/json
 Authorization: Token 1e24ca82c4b3e46b213a993667316c25e67edf08
+
+
+# ============ ENROLLMENT CRUD ================= #
+
+
+# api call for listing enrollment
+###
+GET http://127.0.0.1:8000/admission/enrollment/all/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2Mzk0MjI5LCJpYXQiOjE3OTYzOTM5MjksImp0aSI6IjYyYmU3NzJhNTlhYTRmYThiMDE1YmVhNGEwMGYxOGY2IiwidXNlcl9pZCI6IjIyIn0.vFRxTXhK0gLLUzbz-7TTNmpvpvulS3aL6iKb3Ctrmi4
+
+# api call for creating enrollment
+###
+POST http://127.0.0.1:8000/admission/course/2/enrollment/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2Mzk0MjI5LCJpYXQiOjE3OTYzOTM5MjksImp0aSI6IjYyYmU3NzJhNTlhYTRmYThiMDE1YmVhNGEwMGYxOGY2IiwidXNlcl9pZCI6IjIyIn0.vFRxTXhK0gLLUzbz-7TTNmpvpvulS3aL6iKb3Ctrmi4
+
+{
+    "enrollment_date":"2026-12-04",
+    "enrollment_status":"pending",
+    "payment_status":"paid"
+}
+
+# api call for retreiving enrollment
+###
+GET http://127.0.0.1:8000/admission/enrollment/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2Mzk0NjUzLCJpYXQiOjE3OTYzOTQzNTMsImp0aSI6ImNkNWQ3YmUwZjNkNTRkYWNhMmI1MDlmZDMwMzBiZDAyIiwidXNlcl9pZCI6IjIyIn0.SkYWMSzytCXlYtKd-4mupqWTXvFiN6WM4wLAO3hWv1k
+
+
+# api call for updating enrollment
+###
+PUT http://127.0.0.1:8000/admission/enrollment/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2Mzk0NjUzLCJpYXQiOjE3OTYzOTQzNTMsImp0aSI6ImNkNWQ3YmUwZjNkNTRkYWNhMmI1MDlmZDMwMzBiZDAyIiwidXNlcl9pZCI6IjIyIn0.SkYWMSzytCXlYtKd-4mupqWTXvFiN6WM4wLAO3hWv1k
+
+{
+
+        "id": 1,
+        "student": "muhasina",
+        "course": "Data Scince",
+        "enrollment_date": "2026-12-04",
+        "enrollment_status": "active",
+        "payment_status": "unpaid",
+        "created_at": "2026-12-04T14:20:29.938364Z",
+        "updated_at": "2026-12-04T14:20:29.938364Z"
+    
+}
+
+# api call for deleting enrollment
+###
+DELETE http://127.0.0.1:8000/admission/enrollment/2/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2Mzk0NjUzLCJpYXQiOjE3OTYzOTQzNTMsImp0aSI6ImNkNWQ3YmUwZjNkNTRkYWNhMmI1MDlmZDMwMzBiZDAyIiwidXNlcl9pZCI6IjIyIn0.SkYWMSzytCXlYtKd-4mupqWTXvFiN6WM4wLAO3hWv1k

@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'chapters',
     'rest_framework_simplejwt',
     'admission',
+    'opinion',
 ]
 
 MIDDLEWARE = [
