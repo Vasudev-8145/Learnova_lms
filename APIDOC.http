@@ -52,7 +52,7 @@ POST http://127.0.0.1:8000/accounts/jwt/token/refresh/
 Content-Type: application/json
 
 {
-    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjQ3OTIyOCwiaWF0IjoxNzk2MzkyODI4LCJqdGkiOiIxODY3NGJiNWI3NGQ0NWRmOTMwYjQxOGUzYWNhMGJmOSIsInVzZXJfaWQiOiIyMiJ9.-S4g3daPpjF02c7TjztMYq9K2YOYAsmBzw2yvbP0DXQ"
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjU2ODQ2OSwiaWF0IjoxNzk2NDgyMDY5LCJqdGkiOiJiNzM4ZWRiZDk0NzA0OGNhYjU5ZmJmNWIzNGM0NGUwZSIsInVzZXJfaWQiOiIyMiJ9.UYrIf6kfoeNg3AfvPF7oisRUh-b2LblstA_gcCfLg_U"
 }
 
 # api call for trainer profile update
@@ -297,3 +297,53 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 DELETE http://127.0.0.1:8000/admission/enrollment/2/
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2Mzk0NjUzLCJpYXQiOjE3OTYzOTQzNTMsImp0aSI6ImNkNWQ3YmUwZjNkNTRkYWNhMmI1MDlmZDMwMzBiZDAyIiwidXNlcl9pZCI6IjIyIn0.SkYWMSzytCXlYtKd-4mupqWTXvFiN6WM4wLAO3hWv1k
+
+
+# ============ REVIEW CRUD ================= #
+
+
+# api call for listing review
+###
+GET http://127.0.0.1:8000/opinion/review/all/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NDgyMzY5LCJpYXQiOjE3OTY0ODIwNjksImp0aSI6ImJkNGUyYzU2ZWJjNDRiZjViMmZjZmY3ODU1ZmVlY2UyIiwidXNlcl9pZCI6IjIyIn0.dvkgQt1ozifrhrJQs5iFTk2Wksddozlmc7omWDAtcJg
+
+# api call for creating review
+###
+POST http://127.0.0.1:8000/opinion/course/2/review/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NDgzMjg3LCJpYXQiOjE3OTY0ODI5ODcsImp0aSI6ImU1OTg2YTZmNzg2NTRmZDJhYmY3Yzc1MmUwNWM3Njc3IiwidXNlcl9pZCI6IjIyIn0.JpNgn4kl3bkzGxl8vsNgs4tZQ_NKaMX1N6Web2GT_O0
+
+{
+    "feedback":"AI integration make it more industry oriented",
+    "rating":9.5
+}
+
+# api call for retreiving review
+###
+GET http://127.0.0.1:8000/opinion/review/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NDgzMjg3LCJpYXQiOjE3OTY0ODI5ODcsImp0aSI6ImU1OTg2YTZmNzg2NTRmZDJhYmY3Yzc1MmUwNWM3Njc3IiwidXNlcl9pZCI6IjIyIn0.JpNgn4kl3bkzGxl8vsNgs4tZQ_NKaMX1N6Web2GT_O0
+
+
+# api call for updating review
+###
+PUT http://127.0.0.1:8000/opinion/review/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NDgzMjg3LCJpYXQiOjE3OTY0ODI5ODcsImp0aSI6ImU1OTg2YTZmNzg2NTRmZDJhYmY3Yzc1MmUwNWM3Njc3IiwidXNlcl9pZCI6IjIyIn0.JpNgn4kl3bkzGxl8vsNgs4tZQ_NKaMX1N6Web2GT_O0
+
+{
+  "id": 1,
+  "course": "Data Scince",
+  "student": "muhasina",
+  "feedback": "very futuristic course",
+  "rating": "9.2",
+  "created_at": "2026-12-05T15:03:35.080649Z",
+  "updated_at": "2026-12-05T15:03:35.080649Z"
+}
+
+# api call for deleting enrollment
+###
+DELETE http://127.0.0.1:8000/opinion/review/2/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NDgzNjIyLCJpYXQiOjE3OTY0ODMzMjIsImp0aSI6ImJjOTFmYWM3MzA2YTRjOTY4MzkzODI2ODJiNDkyN2NlIiwidXNlcl9pZCI6IjIyIn0.iUPTT092hfGaKHDs2IhlfwPRyZx5ZGz03c8A1Ti4cxs
