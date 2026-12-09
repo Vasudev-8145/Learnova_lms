@@ -37,4 +37,7 @@ urlpatterns = [
 
     # route to opinion
     path("opinion/",include("opinion.urls")),
+
+    # route to works
+    path("works/",include("works.urls")),
 ]
