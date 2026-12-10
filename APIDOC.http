@@ -347,3 +347,49 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 DELETE http://127.0.0.1:8000/opinion/review/2/
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NDgzNjIyLCJpYXQiOjE3OTY0ODMzMjIsImp0aSI6ImJjOTFmYWM3MzA2YTRjOTY4MzkzODI2ODJiNDkyN2NlIiwidXNlcl9pZCI6IjIyIn0.iUPTT092hfGaKHDs2IhlfwPRyZx5ZGz03c8A1Ti4cxs
+
+
+# ============ REVIEW CRUD ================= #
+
+
+# api call for creating tasks
+###
+POST http://127.0.0.1:8000/works/module/19/task/
+Content-Type: application/json
+Authorization: Token 1e24ca82c4b3e46b213a993667316c25e67edf08
+
+{
+    "title":"Task 2",
+    "description":"python functions practice tasks",
+    "submission_date":"2026-12-10"
+}
+
+# api call for retreiving a task
+###
+GET http://127.0.0.1:8000/works/task/1/
+Accept: application/json
+Authorization: Token 1e24ca82c4b3e46b213a993667316c25e67edf08
+
+# api call for updating a task
+###
+PUT http://127.0.0.1:8000/works/task/1/
+Content-Type: application/json
+Authorization: Token 1e24ca82c4b3e46b213a993667316c25e67edf08
+
+{
+  "id": 1,
+  "module": "python",
+  "task_number": 1,
+  "title": "Task 1",
+  "description": "python loops practice tasks",
+  "files": null,
+  "submission_date": "2026-12-11",
+  "created_at": "2026-12-10T12:49:14.203188Z",
+  "updated_at": "2026-12-10T12:49:14.203188Z"
+}
+
+# api call for deleting a task
+###
+DELETE http://127.0.0.1:8000/works/task/1/
+Accept: application/json
+Authorization: Token 1e24ca82c4b3e46b213a993667316c25e67edf08
